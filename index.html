@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1f4ed8">
+<title>SimCheck — contrôle de similarité</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="updateBar" class="update hidden">Nouvelle version disponible. <button id="reloadBtn">Recharger</button></div>
+
+<header class="top">
+  <div class="brand">
+    <div class="logo">SC</div>
+    <div>
+      <h1>SimCheck <span class="ver" id="ver">v3</span></h1>
+      <p class="sub">Similarité documentaire, recherche web et signaux de forme</p>
+    </div>
+  </div>
+  <div class="actions">
+    <button id="printBtn" class="ghost" disabled>Imprimer / PDF</button>
+    <button id="txtBtn" class="ghost" disabled>Rapport .txt</button>
+    <button id="jsonBtn" class="ghost">Sauvegarde .json</button>
+    <label class="ghost asbtn">Importer<input id="jsonIn" type="file" accept=".json,application/json" hidden></label>
+  </div>
+</header>
+
+<main>
+  <section class="panel">
+    <h2><span class="step">1</span> Corpus de comparaison</h2>
+    <p class="hint">Copies d'autres étudiants, versions antérieures, documents de référence. Tout reste dans ce navigateur.</p>
+
+    <div id="drop" class="drop">
+      <p><strong>Déposez des fichiers .txt ici</strong> ou</p>
+      <label class="btn" for="fileInput">Choisir des fichiers</label>
+      <input id="fileInput" type="file" accept=".txt,.md,.csv,text/plain" multiple hidden>
+    </div>
+
+    <details class="paste">
+      <summary>Ou coller un texte</summary>
+      <input id="pasteName" type="text" placeholder="Nom du document (ex. Copie 12)">
+      <textarea id="pasteArea" rows="4" placeholder="Collez le texte ici…"></textarea>
+      <button id="pasteBtn" class="btn small">Ajouter au corpus</button>
+    </details>
+
+    <ul id="corpusList" class="list"></ul>
+    <div class="row">
+      <button id="clearCorpus" class="link">Vider le corpus</button>
+      <span id="corpusInfo" class="counter"></span>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2><span class="step">2</span> Texte à vérifier</h2>
+    <textarea id="target" rows="11" placeholder="Collez ici le texte à analyser…"></textarea>
+    <div class="row">
+      <label class="btn small" for="targetFile">Charger un fichier</label>
+      <input id="targetFile" type="file" accept=".txt,.md,.csv,text/plain" hidden>
+      <span id="targetInfo" class="counter"></span>
+    </div>
+
+    <label class="chk"><input type="checkbox" id="webCheck" checked> Recherche web (Wikipédia, Wikisource, HAL, OpenAlex)</label>
+
+    <details class="paste">
+      <summary>Options avancées, toutes gratuites</summary>
+      <label class="lbl">Jeton OpenAlex — offert par e-mail, sans carte bancaire</label>
+      <input id="openalexKey" type="text" placeholder="clé reçue depuis openalex.org/settings/api">
+      <label class="lbl">Instance SearXNG — moteur libre, pour un résultat web général</label>
+      <input id="searxUrl" type="text" placeholder="https://searx.be">
+      <button id="saveOpts" class="btn small">Enregistrer</button>
+      <p class="hint small" id="optsMsg"></p>
+    </details>
+
+    <button id="runBtn" class="primary" disabled>Analyser</button>
+    <p class="hint small" id="runHint">Le texte et le corpus sont conservés dans ce navigateur.</p>
+  </section>
+
+  <section id="results" class="panel wide hidden">
+    <h2>Rapport</h2>
+    <div class="scorebox">
+      <div class="score"><span id="globalScore">0</span><small>% du texte<br>repris</small></div>
+      <div class="score meta-score"><span id="webScore">—</span><small>% d'extraits<br>retrouvés en ligne</small></div>
+      <div class="scoremeta">
+        <p id="globalMeta"></p>
+        <p class="hint small" id="verdict"></p>
+      </div>
+    </div>
+
+    <h3>Détail par source</h3>
+    <div id="sources"></div>
+
+    <h3>Passages repris</h3>
+    <div id="excerpts" class="excerpts"></div>
+
+    <h3>Recherche web</h3>
+    <p class="hint">Cinq passages de dix mots, choisis parmi les plus rares du texte, sont recherchés mot pour mot. Chaque résultat donne la source et son lien.</p>
+    <div id="web" class="excerpts"><p class="hint">Recherche web non lancée.</p></div>
+
+    <h3>Signaux de forme</h3>
+    <p class="hint">Mesures descriptives, sans valeur de preuve : un texte humain très normé produit les mêmes signaux qu'un texte généré.</p>
+    <div id="form" class="formgrid"></div>
+
+    <h3>Méthode et limites</h3>
+    <p class="hint small" id="method"></p>
+  </section>
+</main>
+
+<footer>
+  <p>SimCheck <span id="verFoot">v3</span> — analyse locale ; recherche web sur API libres (Wikimedia, HAL, OpenAlex, SearXNG).</p>
+</footer>
+
+<script src="js/web.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
