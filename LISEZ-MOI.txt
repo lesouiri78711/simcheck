@@ -1,0 +1,80 @@
+SIMCHECK v3 — similarité, recherche web et signaux de forme
+===========================================================
+
+Démarrage rapide
+----------------
+1. Ouvrez l'adresse du site (ou index.html).
+2. Déposez dans le cadre 1 les textes de comparaison : .txt, .md, .csv, ou
+   collez-les. Un .docx ou un PDF doit être ouvert puis copié-collé.
+3. Collez dans le cadre 2 le texte à vérifier, puis « Analyser ».
+
+Résultats
+---------
+Deux chiffres, deux significations.
+
+- « % du texte repris » : part du texte vérifié couverte par au moins une suite
+  de mots retrouvée dans le corpus. C'est la mesure principale.
+- « % d'extraits retrouvés en ligne » : sur cinq passages de dix mots, combien
+  réapparaissent dans Wikipédia, Wikisource, HAL ou OpenAlex.
+
+Le tableau détaille, pour chaque document du corpus : part reprise, similarité
+lexicale (proximité du vocabulaire, utile quand le texte est reformulé), nombre
+de mots repris et nombre de passages.
+
+Les passages repris sont listés mot pour mot, avec leur source et leur longueur.
+
+Repères indicatifs : moins de 10 % de reprises, quelques formules ; entre 10 et
+30 %, des passages à citer ; au-delà de 30 %, des reprises importantes. Ces
+seuils sont ceux de l'outil, pas une règle d'établissement.
+
+Méthode
+-------
+Empreintes de 4 mots pleins consécutifs (articles, pronoms et prépositions
+exclus), accents et ponctuation neutralisés. Un passage est signalé à partir de
+5 mots. L'exclusion des mots vides permet de reconnaître une copie légèrement
+retouchée, ce qu'une comparaison mot à mot laisserait passer.
+
+Ce que l'outil ne fait pas
+--------------------------
+- Il ne détecte pas les reformulations profondes ni les traductions.
+- Il ne compare qu'aux documents fournis et à cinq extraits en ligne.
+- Il ne produit aucun score d'« IA » : les mesures de forme sont descriptives et
+  ne prouvent rien.
+- Il n'interroge ni Google ni Bing, dont les API sont payantes ; les passer en
+  force violerait leurs conditions et serait bloqué en quelques heures.
+
+Fiabilité dans le temps
+-----------------------
+- Sauvegarde automatique : corpus et texte restent dans le navigateur, même
+  après fermeture de l'onglet.
+- Sauvegarde .json : un fichier unique, réimportable sur un autre appareil.
+- Mise à jour : le service worker détecte une nouvelle version et propose de
+  recharger, sans rester bloqué sur une ancienne copie.
+- Recherche web : résultat mis en cache 72 h, nouvelle tentative en cas d'échec,
+  état de chaque source affiché (✓ complète, ~ partielle, ✗ indisponible).
+- Aucune dépendance externe pour le calcul local : l'outil continue de
+  fonctionner hors ligne.
+
+Confidentialité
+---------------
+Le calcul local ne quitte pas l'appareil. La recherche web transmet cinq
+extraits de dix mots aux services interrogés ; la case correspondante permet de
+la désactiver.
+
+Options gratuites
+-----------------
+- Jeton OpenAlex : gratuit, par e-mail, sans carte, sur
+  https://openalex.org/settings/api. Il évite le quota partagé par adresse IP.
+- Instance SearXNG : moteur libre, public ou auto-hébergé, pour un résultat de
+  web général.
+
+Mise en ligne
+-------------
+Netlify Drop (https://app.netlify.com/drop), GitHub Pages, Cloudflare Pages ou
+Vercel : glissez le dossier simcheck, l'adresse est créée aussitôt.
+Sur téléphone : ouvrir l'adresse puis « Ajouter à l'écran d'accueil ».
+
+Fichiers
+--------
+index.html · css/style.css · js/app.js · js/web.js
+manifest.webmanifest · sw.js · icon.svg
